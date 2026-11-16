@@ -35,8 +35,8 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
-          <Link href="/bootcamp#signup" className="btn btnPrimary navCta">
-            Join Boot Camp
+          <Link href="/contact" className="btn btnPrimary navCta">
+            Get in touch
           </Link>
         </nav>
         <button

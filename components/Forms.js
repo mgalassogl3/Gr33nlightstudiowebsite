@@ -4,47 +4,8 @@
 // form's message wording lives here.
 import Icon from './Icon';
 import MessageForm from './MessageForm';
-import { bootcamp } from '@/lib/site';
 
-export function BootcampSignup() {
-  return (
-    <MessageForm
-      submitLabel="Sign up"
-      fields={[
-        { name: 'name', label: 'Name', required: true },
-        { name: 'phone', label: 'Phone', type: 'tel', required: true },
-        { name: 'track', label: 'Pick your focus', type: 'select', required: true, options: bootcamp.tracks.map((t) => t.name) },
-        { name: 'email', label: 'Email', type: 'email' },
-        { name: 'goal', label: 'What do you want to get out of it?', type: 'textarea', full: true },
-      ]}
-      compose={(v) => ({
-        subject: `${bootcamp.name} sign-up: ${v.name}`,
-        body: [
-          `Hi GL3! I want to sign up for the ${bootcamp.name} (starts ${bootcamp.startLabel}).`,
-          `Name: ${v.name}`,
-          `Phone: ${v.phone}`,
-          v.email && `Email: ${v.email}`,
-          `Focus: ${v.track}`,
-          v.goal && `Goal: ${v.goal}`,
-        ]
-          .filter(Boolean)
-          .join('\n'),
-      })}
-      after={
-        bootcamp.paymentLink && (
-          <>
-            <a href={bootcamp.paymentLink} target="_blank" rel="noopener noreferrer" className="btn btnPrimary">
-              Pay ${bootcamp.price} to lock your spot <Icon name="arrow" size={18} />
-            </a>
-            <p className="formHint muted">{bootcamp.paymentNote}</p>
-          </>
-        )
-      }
-    />
-  );
-}
-
-const topics = ['Commercial video', 'Gear rental', 'Boot camp', 'Music / GL3 Hub', 'Film (cast, crew, partners)', 'Something else'];
+const topics = ['Commercial video', 'Gear rental', 'Music / GL3 Hub', 'Film (cast, crew, partners)', 'Something else'];
 
 export function ContactForm() {
   return (

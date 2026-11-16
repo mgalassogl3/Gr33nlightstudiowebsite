@@ -13,7 +13,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero label="Contact" title="Let’s make something.">
-        <p>Projects, rentals, the boot camp, or just saying hello. The fastest way to reach us is a text.</p>
+        <p>Projects, rentals, partnerships, or just saying hello. The fastest way to reach us is a text.</p>
       </PageHero>
 
       <section className="section">

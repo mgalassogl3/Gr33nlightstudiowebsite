@@ -1,12 +1,11 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
 import { SpotifyEmbed } from '@/components/Embeds';
-import { bootcamp, films, homeHero, music } from '@/lib/site';
+import { films, homeHero, music, rentalDiscounts } from '@/lib/site';
 
 const index = [
   { href: '/film', title: 'Film', text: 'Hartless, Looking For Hart and the full slate.' },
   { href: '/music', title: 'Music', text: 'Marcus Glass — and the GL3 Hub, coming soon.' },
-  { href: '/bootcamp', title: 'Boot Camp', text: 'A month-long, hands-on course for content creators.' },
   { href: '/rentals', title: 'Rentals', text: 'Lighting, grip and camera gear for your shoot.' },
   { href: '/commercial', title: 'Commercial', text: 'Brand, social and event video.' },
 ];
@@ -42,7 +41,7 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <p className="statement">
-            Gr33nlight is an independent studio in East Hanover, New Jersey. <em>We make films and music, train creators, and light other people’s sets.</em>
+            Gr33nlight is an independent studio in East Hanover, New Jersey. <em>We make films and music, shoot for brands, and light other people’s sets.</em>
           </p>
         </div>
       </section>
@@ -85,14 +84,14 @@ export default function Home() {
           <p className="label">Now</p>
           <div className="features">
             <div className="feature">
-              <span className="muted">Enrolling · starts {bootcamp.startLabel}</span>
-              <h2 className="h2">{bootcamp.name}</h2>
+              <span className="muted">Rentals · pickup or delivery</span>
+              <h2 className="h2">Lighting, grip & camera</h2>
               <p className="muted">
-                Five tracks. {bootcamp.schedule}, {bootcamp.time}, {bootcamp.duration.toLowerCase()}. Early bird $
-                {bootcamp.price}. Limited spots.
+                Fifteen GVM LEDs, a Dana Dolly, C-stands, a Lumix GX8 kit and more. Students {rentalDiscounts.student.percent}% off, first
+                rental {rentalDiscounts.firstTime.percent}% off.
               </p>
-              <Link href="/bootcamp" className="arrowLink">
-                See the course <Icon name="arrow" size={16} />
+              <Link href="/rentals" className="arrowLink">
+                See the gear <Icon name="arrow" size={16} />
               </Link>
             </div>
             <div className="feature">

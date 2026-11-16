@@ -9,7 +9,7 @@ import { site } from '@/lib/site';
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Film, Music & Creator Studio in NJ`,
+    default: `${site.name} — Film, Music & Production Studio in NJ`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
