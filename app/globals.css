@@ -1859,3 +1859,7 @@ textarea {
   background: var(--green);
   color: #000;
 }
+
+.creditTitle {
+  font-size: clamp(24px, 2.6vw, 30px);
+}

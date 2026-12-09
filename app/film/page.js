@@ -3,7 +3,7 @@ import PageHero from '@/components/PageHero';
 import ProjectCard from '@/components/ProjectCard';
 import Icon from '@/components/Icon';
 import Laurel from '@/components/Laurel';
-import { films, laurels, projects } from '@/lib/site';
+import { credits, creditsLink, films, laurels, projects } from '@/lib/site';
 
 export const metadata = {
   title: 'Film',
@@ -117,6 +117,40 @@ export default function FilmPage() {
                 <ProjectCard key={p.slug} project={p} laurels={laurelsFor(p.slug)} />
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {credits.length > 0 && (
+        <section className="section sectionTop" id="credits">
+          <div className="container">
+            <div className="sectionHead">
+              <div>
+                <p className="label">Credits</p>
+                <h2 className="h2">Where our team has worked</h2>
+              </div>
+              <p className="muted">Studio features, shorts and pilots from New York sets — the experience behind every Gr33nlight production.</p>
+            </div>
+            <ul className="numbered">
+              {credits.map((c) => (
+                <li key={c.title}>
+                  <span className="indexNum">{c.year || c.type}</span>
+                  <h3 className="h3">
+                    <em className="serif creditTitle">{c.title}</em>
+                  </h3>
+                  <p className="muted">
+                    {[c.studio, c.year && c.type, c.role].filter(Boolean).join(' · ')}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            {creditsLink && (
+              <div className="btnRow">
+                <a href={creditsLink} target="_blank" rel="noopener noreferrer" className="arrowLink">
+                  Full credits on IMDb <Icon name="arrow" size={16} />
+                </a>
+              </div>
+            )}
           </div>
         </section>
       )}
