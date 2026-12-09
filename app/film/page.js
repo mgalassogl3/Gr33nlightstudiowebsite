@@ -3,7 +3,7 @@ import PageHero from '@/components/PageHero';
 import ProjectCard from '@/components/ProjectCard';
 import Icon from '@/components/Icon';
 import Laurel from '@/components/Laurel';
-import { credits, creditsLink, creditsVideo, films, laurels, projects } from '@/lib/site';
+import { credits, creditsLinks, films, laurels, projects, reel } from '@/lib/site';
 import { VideoEmbed } from '@/components/Embeds';
 
 export const metadata = {
@@ -132,10 +132,15 @@ export default function FilmPage() {
               </div>
               <p className="muted">Studio features, shorts and pilots from New York sets — the experience behind every Gr33nlight production.</p>
             </div>
-            {creditsVideo && (
-              <div style={{ marginBottom: 56 }}>
-                <VideoEmbed url={creditsVideo} title="Gr33nlight team credits" />
-              </div>
+            {reel?.url && (
+              <figure className="wideStill" style={{ marginBottom: 56 }}>
+                <VideoEmbed url={reel.url} title={reel.label || 'Gr33nlight team video'} />
+                {reel.label && (
+                  <figcaption>
+                    <span>{reel.label}</span>
+                  </figcaption>
+                )}
+              </figure>
             )}
             <ul className="numbered">
               {credits.map((c) => (
@@ -150,11 +155,13 @@ export default function FilmPage() {
                 </li>
               ))}
             </ul>
-            {creditsLink && (
+            {creditsLinks.length > 0 && (
               <div className="btnRow">
-                <a href={creditsLink} target="_blank" rel="noopener noreferrer" className="arrowLink">
-                  Full credits on IMDb <Icon name="arrow" size={16} />
-                </a>
+                {creditsLinks.map((l) => (
+                  <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="arrowLink">
+                    {l.label} <Icon name="arrow" size={16} />
+                  </a>
+                ))}
               </div>
             )}
           </div>
