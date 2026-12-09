@@ -3,7 +3,8 @@ import PageHero from '@/components/PageHero';
 import ProjectCard from '@/components/ProjectCard';
 import Icon from '@/components/Icon';
 import Laurel from '@/components/Laurel';
-import { credits, creditsLink, films, laurels, projects } from '@/lib/site';
+import { credits, creditsLink, creditsVideo, films, laurels, projects } from '@/lib/site';
+import { VideoEmbed } from '@/components/Embeds';
 
 export const metadata = {
   title: 'Film',
@@ -131,6 +132,11 @@ export default function FilmPage() {
               </div>
               <p className="muted">Studio features, shorts and pilots from New York sets — the experience behind every Gr33nlight production.</p>
             </div>
+            {creditsVideo && (
+              <div style={{ marginBottom: 56 }}>
+                <VideoEmbed url={creditsVideo} title="Gr33nlight team credits" />
+              </div>
+            )}
             <ul className="numbered">
               {credits.map((c) => (
                 <li key={c.title}>
