@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Logo from './Logo';
 import SocialLinks from './SocialLinks';
 import { navItems } from '@/lib/nav';
-import { site } from '@/lib/site';
+import { site, studio } from '@/lib/site';
 import { mailtoHref, smsHref, telHref } from '@/lib/links';
 
 export default function Footer() {
@@ -26,6 +26,9 @@ export default function Footer() {
                   <Link href={item.href}>{item.label}</Link>
                 </li>
               ))}
+              <li>
+                <Link href="/contact">Contact</Link>
+              </li>
             </ul>
           </nav>
           <div>
@@ -42,7 +45,8 @@ export default function Footer() {
                   <a href={mailtoHref()}>{site.email}</a>
                 </li>
               )}
-              <li className="muted">{site.location}</li>
+              <li className="muted">HQ: {site.location}</li>
+              <li className="muted">{studio.branches.join(' · ')}</li>
             </ul>
           </div>
         </div>
@@ -50,7 +54,9 @@ export default function Footer() {
           <span>
             © {new Date().getFullYear()} {site.name}
           </span>
-          <span>GL3 · East Hanover, New Jersey</span>
+          <span>
+            GL3 · {studio.hq} · {studio.branches.join(' · ')}
+          </span>
         </div>
       </div>
     </footer>

@@ -3,7 +3,7 @@ import PageHero from '@/components/PageHero';
 import ProjectCard from '@/components/ProjectCard';
 import Icon from '@/components/Icon';
 import Laurel from '@/components/Laurel';
-import { credits, creditsLinks, films, laurels, projects, reel } from '@/lib/site';
+import { credits, films, laurels, projects, reel } from '@/lib/site';
 import { VideoEmbed } from '@/components/Embeds';
 
 export const metadata = {
@@ -155,15 +155,11 @@ export default function FilmPage() {
                 </li>
               ))}
             </ul>
-            {creditsLinks.length > 0 && (
-              <div className="btnRow">
-                {creditsLinks.map((l) => (
-                  <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="arrowLink">
-                    {l.label} <Icon name="arrow" size={16} />
-                  </a>
-                ))}
-              </div>
-            )}
+            <div className="btnRow">
+              <Link href="/studio#collective" className="arrowLink">
+                The people behind the work <Icon name="arrow" size={16} />
+              </Link>
+            </div>
           </div>
         </section>
       )}

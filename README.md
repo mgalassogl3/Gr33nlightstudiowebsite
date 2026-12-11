@@ -1,13 +1,15 @@
 # Gr33nlight Studios website
 
-The site for Gr33nlight Studios (GL3): film, music, gear rentals and commercial video.
+The site for Gr33nlight Studios (GL3), an independent production house: film, commercial, music and gear rentals.
 Built with Next.js and designed to be hosted on Vercel.
 
 ## Pages
 
 | URL | What's there |
 | --- | --- |
-| `/` | Home: Hartless opening, studio index, wide still, rentals and music |
+| `/` | Home: rotating slides across the work (`homeSlides`), studio line, index, worked-with strip |
+| `/work` | Every project in one filterable grid (built in `lib/work.js`) |
+| `/studio` | Locations (`studio`) and the collective: partners, collaborators, artists (`collective`) |
 | `/film` | Film slate (Hartless — 2027) |
 | `/music` | Marcus Glass Spotify players, socials, and GL3 Hub featured artists |
 | `/rentals` | Gear catalog with a pick-your-gear request form |

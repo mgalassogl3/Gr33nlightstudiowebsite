@@ -1,47 +1,40 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
+import HeroSlides from '@/components/HeroSlides';
 import { SpotifyEmbed } from '@/components/Embeds';
-import { films, homeHero, music, rentalDiscounts } from '@/lib/site';
+import { commercial, films, homeSlides, music, rentalDiscounts, studio } from '@/lib/site';
 
 const index = [
+  { href: '/work', title: 'Work', text: 'Films, campaigns, events and music — everything we make.' },
   { href: '/film', title: 'Film', text: 'Hartless, Looking For Hart and the full slate.' },
-  { href: '/music', title: 'Music', text: 'Marcus Glass — and the GL3 Hub, coming soon.' },
+  { href: '/commercial', title: 'Commercial', text: 'Brand, social, product and event video.' },
+  { href: '/music', title: 'Music', text: 'Gr33nlight Music — and the GL3 Hub, coming soon.' },
   { href: '/rentals', title: 'Rentals', text: 'Lighting, grip and camera gear for your shoot.' },
-  { href: '/commercial', title: 'Commercial', text: 'Brand, social and event video.' },
 ];
 
 export default function Home() {
   const film = films[0];
+  const partners = [...commercial.clients.map((c) => c.name), film.collaboration].filter(Boolean);
 
   return (
     <>
-      <section className="hero">
-        {homeHero.video ? (
-          <video className="heroMedia" src={homeHero.video} poster={homeHero.image || undefined} autoPlay muted loop playsInline />
-        ) : homeHero.image ? (
-          <img className="heroMedia" src={homeHero.image} alt="" />
-        ) : (
-          <div className="heroBeam" />
-        )}
-        <div className="container">
-          <p className="label fadeIn">Gr33nlight Studios presents</p>
-          <h1 className="heroTitle fadeIn fadeIn2">{film.title}</h1>
-          <div className="heroMeta fadeIn fadeIn3">
-            <span className="serif">A Gr33nlight film</span>
-            <span>
-              {film.status} · {film.release}
-            </span>
-            <Link href="/hartless" className="arrowLink">
-              About the film <Icon name="arrow" size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <HeroSlides slides={homeSlides}>
+        <p className="label fadeIn">Gr33nlight Studios</p>
+        <h1 className="studioTitle fadeIn fadeIn2">An independent production house.</h1>
+        <p className="studioPlaces fadeIn fadeIn3">
+          {studio.hq} · {studio.branches.join(' · ')} <span>— producing in {studio.international.join(', ')}</span>
+        </p>
+      </HeroSlides>
 
       <section className="section">
         <div className="container">
           <p className="statement">
-            Gr33nlight is an independent studio in East Hanover, New Jersey. <em>We make films and music, shoot for brands, and light other people’s sets.</em>
+            Gr33nlight is a production house based in {studio.hq}, with teams in {studio.branches.slice(0, -1).join(', ')} and{' '}
+            {studio.branches.at(-1)}.{' '}
+            <em>
+              We develop and shoot original films, make commercial work for brands, release music, and light other people’s sets — at home and in{' '}
+              {studio.international.slice(0, -1).join(', ')} and {studio.international.at(-1)}.
+            </em>
           </p>
         </div>
       </section>
@@ -72,12 +65,30 @@ export default function Home() {
               </Link>
               <figcaption>
                 <span>{film.title}</span>
-                <span>Directed by {film.director} · {film.release}</span>
+                <span>
+                  A Gr33nlight film · with {film.collaboration} · {film.release}
+                </span>
               </figcaption>
             </figure>
           </div>
         </section>
       )}
+
+      <section className="section sectionTop">
+        <div className="container">
+          <p className="label">Worked with</p>
+          <ul className="workedWith">
+            {partners.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+          <div className="btnRow">
+            <Link href="/work" className="arrowLink">
+              See the work <Icon name="arrow" size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <section className="section sectionTop">
         <div className="container">
@@ -95,11 +106,11 @@ export default function Home() {
               </Link>
             </div>
             <div className="feature">
-              <span className="muted">Listen</span>
+              <span className="muted">Gr33nlight Music · on the roster</span>
               <h2 className="h2">{music.artist}</h2>
               {music.spotify[0] && <SpotifyEmbed url={music.spotify[0]} compact title={`${music.artist} on Spotify`} />}
               <Link href="/music" className="arrowLink">
-                All music <Icon name="arrow" size={16} />
+                Gr33nlight Music <Icon name="arrow" size={16} />
               </Link>
             </div>
           </div>

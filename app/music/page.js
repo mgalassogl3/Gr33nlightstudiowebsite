@@ -1,12 +1,12 @@
 import PageHero from '@/components/PageHero';
 import { SpotifyEmbed } from '@/components/Embeds';
 import SocialLinks from '@/components/SocialLinks';
-import { banners, featuredArtists, music } from '@/lib/site';
+import { featuredArtists, music } from '@/lib/site';
 import { smsHref } from '@/lib/links';
 
 export const metadata = {
-  title: 'Music',
-  description: `Listen to ${music.artist} and featured artists from the GL3 Hub — produced at Gr33nlight Studios.`,
+  title: 'Gr33nlight Music',
+  description: `Gr33nlight Music: ${music.artist} and the artists of the GL3 Hub — produced at Gr33nlight Studios.`,
 };
 
 const roles = [
@@ -21,17 +21,24 @@ export default function MusicPage() {
 
   return (
     <>
-      <PageHero label="Music" title={music.artist} image={banners.music} position="center 30%">
-        <p>{music.bio}</p>
-        <SocialLinks links={{ spotify: music.spotify[0], instagram: music.instagram, tiktok: music.tiktok }} withLabels />
+      <PageHero label="Music" title="Gr33nlight Music" image="/images/set/green-room.webp" position="center 35%">
+        <p>Original music written, produced and recorded with the studio — and a growing roster of artists.</p>
       </PageHero>
 
       {latest && (
         <section className="section">
+          <div className="container">
+            <p className="label">On the roster</p>
+          </div>
           <div className="container portraitRow">
             {music.photo2 && <img src={music.photo2} alt={music.artist} loading="lazy" />}
             <div>
-              <p className="label">Listen</p>
+              <h2 className="h2">{music.artist}</h2>
+              <p className="muted" style={{ marginTop: -8 }}>
+                {music.bio}
+              </p>
+              <SocialLinks links={{ spotify: music.spotify[0], instagram: music.instagram, tiktok: music.tiktok }} withLabels />
+              <div style={{ marginTop: 24 }} />
               <SpotifyEmbed url={latest} title={`${music.artist} on Spotify`} />
               {more.length > 0 && (
                 <div className="artistGrid" style={{ marginTop: 24 }}>
