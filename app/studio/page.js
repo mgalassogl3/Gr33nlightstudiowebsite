@@ -76,14 +76,18 @@ export default function StudioPage() {
         <div className="container">
           <div className="sectionHead">
             <h2 className="h2">The collective</h2>
-            <p className="muted">The partners, collaborators and artists behind the work.</p>
+            <p className="muted">The partners and artists behind the work.</p>
           </div>
           <p className="label">Partners</p>
           <People people={collective.partners} />
-          <p className="label" style={{ marginTop: 56 }}>
-            Collaborators
-          </p>
-          <People people={collective.collaborators} />
+          {collective.collaborators.length > 0 && (
+            <>
+              <p className="label" style={{ marginTop: 56 }}>
+                Collaborators
+              </p>
+              <People people={collective.collaborators} />
+            </>
+          )}
           <p className="label" style={{ marginTop: 56 }}>
             Artists
           </p>
