@@ -54,9 +54,10 @@ export default function StudioPage() {
             <div>
               <p className="label">Branches</p>
               {studio.branches.map((b) => (
-                <p key={b} className="place">
-                  {b}
-                </p>
+                <div key={b}>
+                  <p className="place">{b}</p>
+                  {studio.branchLeads?.[b] && <p className="muted placeLead">with {studio.branchLeads[b]}</p>}
+                </div>
               ))}
             </div>
             <div>
